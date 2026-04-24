@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kuruba Gowtham</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=IBM+Plex+Mono:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #0e0e0e;
+      --paper: #f5f0e8;
+      --red: #d42b2b;
+      --light: #e8e2d5;
+      --mid: #7a7060;
+      --white: #faf7f2;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'IBM Plex Mono', monospace;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg, transparent, transparent 2px,
+        rgba(14,14,14,0.015) 2px, rgba(14,14,14,0.015) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 500;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 52px;
+      border-bottom: 3px solid var(--red);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      color: var(--paper);
+      letter-spacing: 3px;
+    }
+    .nav-logo em { color: var(--red); font-style: normal; }
+
+    .nav-links { display: flex; gap: 0; list-style: none; }
+    .nav-links a {
+      display: block;
+      padding: 0 20px;
+      height: 52px;
+      line-height: 52px;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #888;
+      text-decoration: none;
+      border-left: 1px solid #222;
+      transition: color 0.15s, background 0.15s;
+    }
+    .nav-links a:hover { color: var(--paper); background: var(--red); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      padding-top: 52px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .hero-left {
+      padding: 60px 48px;
+      border-right: 3px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .hero-left::before {
+      content: 'PORTFOLIO 2025';
+      position: absolute;
+      top: 70px; right: -1px;
+      font-size: 9px;
+      letter-spacing: 3px;
+      writing-mode: vertical-rl;
+      color: var(--mid);
+      transform: rotate(180deg);
+      padding: 12px 8px;
+      background: var(--light);
+      border-left: 1px solid var(--ink);
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .hero-eyebrow-line { width: 40px; height: 2px; background: var(--red); }
+    .hero-eyebrow span { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--red); }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(52px, 6vw, 80px);
+      line-height: 0.95;
+      letter-spacing: -2px;
+    }
+    .hero-name .line-2 { font-style: italic; color: var(--red); }
+
+    .hero-desc {
+      margin-top: 36px;
+      font-size: 12px;
+      line-height: 2;
+      color: var(--mid);
+      max-width: 380px;
+    }
+
+    .hero-cta { margin-top: 48px; display: flex; gap: 0; }
+
+    .btn-a {
+      padding: 14px 32px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid var(--ink);
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn-a:hover { background: var(--red); border-color: var(--red); }
+
+    .btn-b {
+      padding: 14px 32px;
+      background: transparent;
+      color: var(--ink);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid var(--ink);
+      border-left: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn-b:hover { background: var(--ink); color: var(--paper); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 2px solid var(--ink);
+      margin-top: 60px;
+    }
+    .hero-stat { padding: 20px 0; border-right: 1px solid var(--light); }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat-n { font-family: 'Bebas Neue', sans-serif; font-size: 38px; color: var(--ink); line-height: 1; }
+    .hero-stat-l { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--mid); margin-top: 4px; }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-right-top {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 60px;
+    }
+
+    .hero-bg-letter {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 320px;
+      color: rgba(245,240,232,0.04);
+      position: absolute;
+      line-height: 1;
+      letter-spacing: -10px;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hero-tag-stack { display: flex; flex-direction: column; gap: 16px; z-index: 2; }
+
+    .hero-tag-item {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3vw, 42px);
+      font-style: italic;
+      color: var(--paper);
+      opacity: 0.15;
+      transition: opacity 0.4s, color 0.4s;
+      cursor: default;
+    }
+    .hero-tag-item:hover { opacity: 1; color: var(--red); }
+    .hero-tag-item.active { opacity: 1; }
+
+    .hero-right-bottom {
+      border-top: 2px solid #222;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hero-right-bottom span { font-size: 10px; letter-spacing: 2px; color: #555; text-transform: uppercase; }
+    .avail-dot { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: pulse 2s ease infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+    /* SECTIONS */
+    .section-wrap { max-width: 1200px; margin: 0 auto; }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+      padding: 56px 48px 36px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .section-num { font-family: 'Bebas Neue', sans-serif; font-size: 72px; color: var(--light); line-height: 1; }
+
+    .section-title-big {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+    .section-title-big em { font-style: italic; color: var(--red); }
+
+    /* ABOUT */
+    #about { border-bottom: 3px solid var(--ink); }
+
+    .about-body { display: grid; grid-template-columns: 5fr 3fr; }
+
+    .about-text-col { padding: 48px; border-right: 2px solid var(--ink); }
+    .about-text-col p { font-size: 13px; line-height: 2.2; color: var(--mid); margin-bottom: 20px; }
+    .about-text-col p strong { color: var(--ink); font-weight: 600; }
+
+    .about-pull {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--ink);
+      border-left: 4px solid var(--red);
+      padding-left: 20px;
+      margin: 32px 0;
+    }
+
+    .about-side { padding: 48px 36px; }
+    .info-block { margin-bottom: 28px; }
+    .info-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 6px; }
+    .info-value { font-size: 13px; color: var(--ink); line-height: 1.7; }
+    .info-divider { width: 100%; height: 1px; background: var(--light); margin: 20px 0; }
+
+    /* SKILLS */
+    #skills { border-bottom: 3px solid var(--ink); }
+    .skills-body { display: grid; grid-template-columns: repeat(3, 1fr); }
+
+    .skill-item {
+      padding: 40px;
+      border-right: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      position: relative;
+      transition: background 0.2s;
+    }
+    .skill-item:hover { background: var(--ink); color: var(--paper); }
+    .skill-item:hover .skill-item-num,
+    .skill-item:hover .skill-item-name { color: var(--paper); }
+    .skill-item:hover .skill-item-desc { color: #777; }
+    .skill-item:hover .s-tag { border-color: #333; color: #777; }
+    .skill-item:nth-child(3n) { border-right: none; }
+
+    .skill-item-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--light); line-height: 1; margin-bottom: 12px; transition: color 0.2s; }
+    .skill-item-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-bottom: 10px; transition: color 0.2s; }
+    .skill-item-desc { font-size: 11px; line-height: 1.9; color: var(--mid); transition: color 0.2s; }
+    .skill-tags-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    .s-tag { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; border: 1px solid var(--light); color: var(--mid); transition: border-color 0.2s, color 0.2s; }
+
+    /* PROJECTS */
+    #projects { border-bottom: 3px solid var(--ink); }
+
+    .project-item {
+      display: grid;
+      grid-template-columns: 80px 1fr 80px;
+      align-items: start;
+      padding: 44px 48px;
+      border-bottom: 2px solid var(--light);
+      gap: 36px;
+      transition: background 0.2s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .project-item:hover { background: var(--ink); }
+    .project-item:hover .proj-num { color: var(--red); }
+    .project-item:hover .proj-title { color: var(--paper); }
+    .project-item:hover .proj-desc { color: #777; }
+    .project-item:hover .proj-tag { border-color: #333; color: #777; }
+    .project-item:hover .proj-arrow { color: var(--red); transform: translate(4px,-4px); }
+
+    .proj-num { font-family: 'Bebas Neue', sans-serif; font-size: 52px; color: var(--light); line-height: 1; transition: color 0.2s; }
+    .proj-badge { display: inline-block; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--red); border: 1px solid var(--red); padding: 3px 10px; margin-bottom: 12px; }
+    .proj-title { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.5px; transition: color 0.2s; }
+    .proj-desc { font-size: 11px; line-height: 1.9; color: var(--mid); max-width: 600px; transition: color 0.2s; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    .proj-tag { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; padding: 3px 10px; border: 1px solid var(--light); color: var(--mid); transition: border-color 0.2s, color 0.2s; }
+    .proj-arrow { font-size: 28px; color: var(--light); text-align: right; padding-top: 6px; transition: color 0.2s, transform 0.2s; }
+
+    /* CONTACT */
+    #contact { border-bottom: 3px solid var(--ink); }
+    .contact-body { display: grid; grid-template-columns: 1fr 1fr; }
+    .contact-left { padding: 48px; border-right: 2px solid var(--ink); }
+
+    .contact-blurb {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-style: italic;
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+    .contact-blurb em { color: var(--red); font-style: normal; }
+
+    .contact-right { padding: 48px; }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--light);
+      text-decoration: none;
+      color: var(--ink);
+      transition: padding-left 0.2s;
+    }
+    .contact-link:hover { padding-left: 10px; }
+    .contact-link:hover .cl-arrow { color: var(--red); }
+    .contact-link:last-child { border-bottom: none; }
+
+    .cl-icon {
+      width: 40px; height: 40px;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 1px;
+      flex-shrink: 0;
+    }
+
+    .cl-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--mid); margin-bottom: 4px; }
+    .cl-value { font-size: 12px; color: var(--ink); }
+    .cl-arrow { margin-left: auto; font-size: 20px; color: var(--light); transition: color 0.2s; }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 48px;
+    }
+    .footer-left { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--paper); letter-spacing: 2px; }
+    .footer-left em { color: var(--red); font-style: normal; }
+    .footer-right { font-size: 10px; letter-spacing: 2px; color: #555; text-transform: uppercase; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 40px 24px; }
+      .about-body { grid-template-columns: 1fr; }
+      .about-text-col { border-right: none; border-bottom: 2px solid var(--ink); }
+      .skills-body { grid-template-columns: 1fr 1fr; }
+      .skill-item:nth-child(3n) { border-right: 2px solid var(--ink); }
+      .skill-item:nth-child(2n) { border-right: none; }
+      .project-item { grid-template-columns: 60px 1fr; padding: 28px 20px; }
+      .proj-arrow { display: none; }
+      .contact-body { grid-template-columns: 1fr; }
+      .contact-left { border-right: none; border-bottom: 2px solid var(--ink); }
+      .section-header { padding: 36px 20px 20px; }
+      footer { flex-direction: column; gap: 8px; text-align: center; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">KG<em>.</em></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div>
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span>Open to Internships &amp; Collaborations</span>
+      </div>
+      <h1 class="hero-name">
+        <span class="line-1">Kuruba</span><br>
+        <span class="line-2">Gowtham</span>
+      </h1>
+      <p class="hero-desc">
+        BCA student at Presidency University, Bengaluru — building for the web, the cloud, and beyond. Passionate about DevOps, AWS, and engineering systems that scale.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-a">View Projects</a>
+        <a href="#contact" class="btn-b">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-n">2+</div>
+        <div class="hero-stat-l">Projects</div>
+      </div>
+      <div class="hero-stat" style="padding-left:20px">
+        <div class="hero-stat-n">5+</div>
+        <div class="hero-stat-l">Tools</div>
+      </div>
+      <div class="hero-stat" style="padding-left:20px">
+        <div class="hero-stat-n">∞</div>
+        <div class="hero-stat-l">Curiosity</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-right-top">
+      <div class="hero-bg-letter">KG</div>
+      <div class="hero-tag-stack">
+        <div class="hero-tag-item active">Java</div>
+        <div class="hero-tag-item">C / C++</div>
+        <div class="hero-tag-item">DevOps</div>
+        <div class="hero-tag-item">AWS Cloud</div>
+        <div class="hero-tag-item">Web Dev</div>
+        <div class="hero-tag-item">Databases</div>
+      </div>
+    </div>
+    <div class="hero-right-bottom">
+      <span>Guntakal, India</span>
+      <div class="avail-dot">
+        <div class="dot"></div>
+        <span>Available for work</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-num">01</div>
+      <div class="section-title-big">Who <em>I Am</em></div>
+    </div>
+    <div class="about-body">
+      <div class="about-text-col reveal">
+        <p>I'm <strong>Kuruba Gowtham</strong>, a BCA student at <strong>Presidency University, Bengaluru</strong>. I'm deeply interested in the intersection of software development, cloud infrastructure, and DevOps culture — the idea that great code deserves great deployment pipelines.</p>
+        <blockquote class="about-pull">"From commit to production — that's where the real leverage lives."</blockquote>
+        <p>My journey started with C and Java, moved through object-oriented design, and is now pushing into cloud-native architecture on <strong>AWS</strong>. I enjoy building tools that solve real campus and research problems — projects that are useful, not just demos.</p>
+        <p>When I'm not coding, I'm exploring how modern engineering teams operate — CI/CD pipelines, containerisation, IaC — because understanding the full stack is where the real leverage lives.</p>
+      </div>
+      <div class="about-side reveal">
+        <div class="info-block">
+          <div class="info-label">Current Status</div>
+          <div class="info-value">BCA — Degree in Progress</div>
+        </div>
+        <div class="info-divider"></div>
+        <div class="info-block">
+          <div class="info-label">University</div>
+          <div class="info-value">Presidency University<br>Bengaluru, Karnataka</div>
+        </div>
+        <div class="info-divider"></div>
+        <div class="info-block">
+          <div class="info-label">Based In</div>
+          <div class="info-value">Guntakal<br>Andhra Pradesh, India</div>
+        </div>
+        <div class="info-divider"></div>
+        <div class="info-block">
+          <div class="info-label">Focus Areas</div>
+          <div class="info-value">Cloud · DevOps<br>Backend · Systems</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-num">02</div>
+      <div class="section-title-big">What I <em>Work With</em></div>
+    </div>
+    <div class="skills-body">
+      <div class="skill-item reveal">
+        <div class="skill-item-num">01</div>
+        <div class="skill-item-name">Java</div>
+        <div class="skill-item-desc">Object-oriented programming, data structures, and backend logic. My primary language for academic and personal projects.</div>
+        <div class="skill-tags-row"><span class="s-tag">OOP</span><span class="s-tag">DSA</span><span class="s-tag">Backend</span></div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-item-num">02</div>
+        <div class="skill-item-name">C / C++</div>
+        <div class="skill-item-desc">Systems-level programming, memory management, and understanding how computers work under the hood.</div>
+        <div class="skill-tags-row"><span class="s-tag">Systems</span><span class="s-tag">Memory</span><span class="s-tag">Algorithms</span></div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-item-num">03</div>
+        <div class="skill-item-name">DevOps</div>
+        <div class="skill-item-desc">Automating build, test, and deployment workflows. Exploring CI/CD pipelines, Docker, and infrastructure as code.</div>
+        <div class="skill-tags-row"><span class="s-tag">CI/CD</span><span class="s-tag">Docker</span><span class="s-tag">Automation</span></div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-item-num">04</div>
+        <div class="skill-item-name">AWS</div>
+        <div class="skill-item-desc">Cloud infrastructure fundamentals — compute, storage, networking, and deploying apps on Amazon Web Services.</div>
+        <div class="skill-tags-row"><span class="s-tag">EC2</span><span class="s-tag">S3</span><span class="s-tag">Cloud</span></div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-item-num">05</div>
+        <div class="skill-item-name">Web Development</div>
+        <div class="skill-item-desc">Building functional, well-structured web pages with HTML, CSS, and JavaScript. Interested in full-stack development.</div>
+        <div class="skill-tags-row"><span class="s-tag">HTML</span><span class="s-tag">CSS</span><span class="s-tag">JavaScript</span></div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-item-num">06</div>
+        <div class="skill-item-name">Databases</div>
+        <div class="skill-item-desc">Designing relational schemas, writing SQL queries, and managing data for application backends.</div>
+        <div class="skill-tags-row"><span class="s-tag">SQL</span><span class="s-tag">RDBMS</span><span class="s-tag">Schema</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-num">03</div>
+      <div class="section-title-big">Things I've <em>Built</em></div>
+    </div>
+
+    <div class="project-item reveal">
+      <div class="proj-num">01</div>
+      <div class="proj-body">
+        <div class="proj-badge">Academic Project</div>
+        <div class="proj-title">Campus Navigation &amp; Event Management System</div>
+        <div class="proj-desc">A unified platform designed to help students and faculty navigate campus infrastructure and manage university events seamlessly. Combines interactive maps with an event scheduling and notification system — room booking, event discovery, and directional guidance all in one place.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Java</span><span class="proj-tag">SQL</span><span class="proj-tag">Web</span><span class="proj-tag">System Design</span>
+        </div>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <div class="project-item reveal">
+      <div class="proj-num">02</div>
+      <div class="proj-body">
+        <div class="proj-badge">Academic Project</div>
+        <div class="proj-title">ScholarSync — Research Paper Management System</div>
+        <div class="proj-desc">A research management tool that helps students, researchers, and faculty organise, tag, and retrieve academic papers efficiently. ScholarSync brings structure to literature reviews — supporting search, categorisation, citation tracking, and collaboration to streamline the research workflow.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Java</span><span class="proj-tag">Database</span><span class="proj-tag">Search</span><span class="proj-tag">Collaboration</span>
+        </div>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-num">04</div>
+      <div class="section-title-big">Let's <em>Connect</em></div>
+    </div>
+    <div class="contact-body">
+      <div class="contact-left reveal">
+        <div class="contact-blurb">Got an idea, an opportunity, or just want to say hello? I'm always open to a <em>good conversation</em>.</div>
+        <p style="font-size:11px;line-height:2;color:var(--mid)">Currently looking for internships and collaborations in cloud, DevOps, and backend development. Based in Guntakal, studying in Bengaluru.</p>
+      </div>
+      <div class="contact-right reveal">
+        <a href="mailto:gowthamkuruba26@gmail.com" class="contact-link">
+          <div class="cl-icon">@</div>
+          <div class="cl-text">
+            <div class="cl-label">Email</div>
+            <div class="cl-value">gowthamkuruba26@gmail.com</div>
+          </div>
+          <div class="cl-arrow">→</div>
+        </a>
+        <a href="https://github.com/gowthamkuruba26" target="_blank" class="contact-link">
+          <div class="cl-icon">GH</div>
+          <div class="cl-text">
+            <div class="cl-label">GitHub</div>
+            <div class="cl-value">github.com/gowthamkuruba26</div>
+          </div>
+          <div class="cl-arrow">→</div>
+        </a>
+        <a href="https://www.linkedin.com/in/gowtham-kuruba-0757b8296" target="_blank" class="contact-link">
+          <div class="cl-icon">in</div>
+          <div class="cl-text">
+            <div class="cl-label">LinkedIn</div>
+            <div class="cl-value">Connect professionally</div>
+          </div>
+          <div class="cl-arrow">→</div>
+        </a>
+        <div class="contact-link" style="cursor:default">
+          <div class="cl-icon">◎</div>
+          <div class="cl-text">
+            <div class="cl-label">Location</div>
+            <div class="cl-value">Guntakal, Andhra Pradesh, India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">Kuruba <em>Gowtham</em></div>
+  <div class="footer-right">BCA · Presidency University · Bengaluru · 2025</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 90);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+
+  const tags = document.querySelectorAll('.hero-tag-item');
+  let cur = 0;
+  setInterval(() => {
+    tags[cur].classList.remove('active');
+    cur = (cur + 1) % tags.length;
+    tags[cur].classList.add('active');
+  }, 1800);
+</script>
+</body>
+</html>
